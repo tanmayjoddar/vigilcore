@@ -1,0 +1,9 @@
+[project]
+name = "infra-sentinel"
+version = "0.1.0"
+description = "Cross-platform Linux & Windows Server Infrastructure Automation, DNS/DHCP/AD Auditing & Monitoring Suite"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
