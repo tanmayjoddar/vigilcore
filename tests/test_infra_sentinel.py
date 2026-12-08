@@ -1,10 +1,12 @@
-"""Unit tests for InfraSentinel."""
+"""Unit & integration tests for InfraSentinel."""
 
 from datetime import datetime
 from pathlib import Path
 
+from src.fleet_audit import probe_fleet_concurrent, probe_fleet_sequential
 from src.net_ad_audit import audit_ad_users, audit_dhcp_leases
 from src.system_monitor import collect_host_metrics, format_prometheus_metrics
+from src.telemetry_store import TelemetryStore
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,3 +44,51 @@ def test_host_metrics_and_prometheus_output() -> None:
     prom = format_prometheus_metrics(metrics)
     assert "infrasentinel_disk_used_percent" in prom
     assert "infrasentinel_alerts_total" in prom
+
+
+def test_telemetry_store_deduplication_and_auto_resolve(tmp_path: Path) -> None:
+    db = tmp_path / "test_telemetry.db"
+    store = TelemetryStore(db)
+
+    unhealthy_report = {
+        "host_monitoring": {
+            "timestamp": "2026-12-09T00:00:00+00:00",
+            "hostname": "srv-01",
+            "cpu_percent": 50.0,
+            "memory_percent": 60.0,
+            "disk_percent": 92.0,
+            "alerts": [{"severity": "CRITICAL", "component": "Disk", "message": "Disk at 92%"}],
+        },
+        "dns_audit": [],
+        "dhcp_audit": {"utilization_percent": 10.0, "alerts": []},
+        "active_directory_audit": {},
+    }
+
+    r1 = store.record_audit(unhealthy_report)
+    assert r1["incidents_opened"] == 1
+    assert r1["incidents_deduplicated"] == 0
+
+    r2 = store.record_audit(unhealthy_report)
+    assert r2["incidents_opened"] == 0
+    assert r2["incidents_deduplicated"] == 1
+
+    healthy_report = {
+        **unhealthy_report,
+        "host_monitoring": {**unhealthy_report["host_monitoring"], "disk_percent": 55.0, "alerts": []},
+    }
+    r3 = store.record_audit(healthy_report)
+    assert r3["incidents_resolved"] == 1
+
+    summary = store.get_summary()
+    assert summary["total_snapshots"] == 3
+    assert summary["open_incidents_count"] == 0
+    assert summary["resolved_incidents_count"] == 1
+    assert summary["avg_mttr_seconds"] is not None
+
+
+def test_fleet_probe_sequential_and_concurrent_local() -> None:
+    ports = [{"host": "127.0.0.1", "port": 65500, "service": "test-closed"}] * 4
+    seq = probe_fleet_sequential([], ports)
+    conc = probe_fleet_concurrent([], ports, max_workers=4)
+    assert len(seq["ports"]) == 4
+    assert len(conc["ports"]) == 4
