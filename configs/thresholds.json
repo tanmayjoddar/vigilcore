@@ -1,0 +1,22 @@
+{
+  "thresholds": {
+    "cpu_warn_percent": 75.0,
+    "cpu_crit_percent": 90.0,
+    "memory_warn_percent": 80.0,
+    "memory_crit_percent": 92.0,
+    "disk_warn_percent": 80.0,
+    "disk_crit_percent": 90.0,
+    "dns_latency_warn_ms": 150.0,
+    "dhcp_utilization_warn_percent": 80.0,
+    "ad_stale_account_days": 90
+  },
+  "dns_targets": [
+    "google.com",
+    "phonepe.com",
+    "github.com"
+  ],
+  "critical_ports": [
+    { "host": "127.0.0.1", "port": 53, "service": "DNS", "optional": true },
+    { "host": "127.0.0.1", "port": 445, "service": "SMB/AD", "optional": true }
+  ]
+}

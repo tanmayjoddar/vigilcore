@@ -1,0 +1,5 @@
+services:
+  infra-sentinel:
+    build: .
+    container_name: infra-sentinel-linux
+    command: ["python", "-m", "src.cli"]

@@ -1,0 +1,7 @@
+SamAccountName,DisplayName,Enabled,LastLogonDate,PasswordNeverExpires,LockedOut,Department,MemberOf
+j.sharma,Jatin Sharma,True,2026-12-08,False,False,Infrastructure,"Domain Users;Server-Admins"
+a.verma,Ananya Verma,True,2026-06-15,True,False,Operations,"Domain Users"
+svc_backup,Backup Service,True,2026-12-08,True,False,IT-Infra,"Domain Users;Backup Operators"
+r.kulkarni,Rohan Kulkarni,False,2025-11-20,False,False,Engineering,"Domain Users"
+m.patel,Meera Patel,True,2026-12-07,False,True,Support,"Domain Users;Helpdesk"
+temp_vendor,Temp Vendor,True,2026-07-01,False,False,External,"Domain Users;Server-Admins"
