@@ -1,7 +1,7 @@
 # Standard Operating Procedures (SOPs) — Server Infrastructure Incident Response
 
 ## 1. High Disk Utilization (`CRITICAL >= 90%`)
-1. **Verify:** Run `df -h` (Linux) or `Get-PSDrive` (Windows) and check `infrasentinel_disk_used_percent`.
+1. **Verify:** Run `df -h` (Linux) or `Get-PSDrive` (Windows) and check `VigilCore_disk_used_percent`.
 2. **Identify Large Files:**
    - Linux: `du -ahx /var | sort -rh | head -n 20`
    - Windows: Inspect `$env:TEMP` and `C:\inetpub\logs`
@@ -14,7 +14,7 @@
 3. **Escalate:** If local resolver is healthy but upstream times out, check firewall/port `53` (UDP/TCP) and upstream forwarders.
 
 ## 3. DHCP Pool Exhaustion (`>= 80%`) or Abandoned Leases
-1. **Verify:** Inspect `dhcp_audit.utilization_percent` and `abandoned_hosts` in InfraSentinel output.
+1. **Verify:** Inspect `dhcp_audit.utilization_percent` and `abandoned_hosts` in VigilCore output.
 2. **Conflict Check:** Ping/ARP-scan abandoned IPs to verify whether a rogue static host is causing IP conflicts.
 3. **Remediate:** Reclaim expired leases, shorten lease duration if transient, or expand subnet scope.
 

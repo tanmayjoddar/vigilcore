@@ -16,7 +16,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>InfraSentinel — Server Infrastructure Dashboard</title>
+  <title>VigilCore — Server Infrastructure Dashboard</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 2rem; }
     h1 { color: #38bdf8; }
@@ -28,7 +28,7 @@ HTML_PAGE = """<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>InfraSentinel Operational Dashboard</h1>
+  <h1>VigilCore Operational Dashboard</h1>
   <p>Endpoints: <code>/api/status</code> | <code>/metrics</code> (Prometheus)</p>
   <div id="cards" class="grid">Loading...</div>
   <h2>Live Telemetry &amp; Incidents</h2>
@@ -118,7 +118,7 @@ def serve_dashboard(root: Path, cfg: dict[str, Any], host: str = "127.0.0.1", po
             return
 
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"InfraSentinel dashboard listening on http://{host}:{port}")
+    print(f"VigilCore dashboard listening on http://{host}:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

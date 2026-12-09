@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# InfraSentinel — Linux Server Health, DNS, DHCP & Service Audit Script
+# VigilCore — Linux Server Health, DNS, DHCP & Service Audit Script
 # Target OS: Ubuntu / Debian / RHEL / CentOS
 # =============================================================================
 set -euo pipefail
@@ -8,7 +8,7 @@ set -euo pipefail
 DISK_WARN=${DISK_WARN:-80}
 MEM_WARN=${MEM_WARN:-80}
 DNS_TARGET=${DNS_TARGET:-"google.com"}
-REPORT_FILE=${REPORT_FILE:-"/tmp/infrasentinel_linux_audit.log"}
+REPORT_FILE=${REPORT_FILE:-"/tmp/VigilCore_linux_audit.log"}
 
 log() {
   local level="$1"

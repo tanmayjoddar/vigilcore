@@ -1,4 +1,4 @@
-"""CLI entrypoint for InfraSentinel."""
+"""CLI entrypoint for VigilCore."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="InfraSentinel Server Infrastructure Audit CLI")
+    parser = argparse.ArgumentParser(description="VigilCore Server Infrastructure Audit CLI")
     parser.add_argument(
         "--config",
         default=str(ROOT / "configs" / "thresholds.json"),

@@ -1,5 +1,5 @@
 [project]
-name = "infra-sentinel"
+name = "vigilcore"
 version = "0.1.0"
 description = "Cross-platform Linux & Windows Server Infrastructure Automation, DNS/DHCP/AD Auditing & Monitoring Suite"
 requires-python = ">=3.11"

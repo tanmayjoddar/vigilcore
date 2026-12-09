@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    InfraSentinel — Windows Server Infrastructure, DNS, DHCP & Active Directory Audit
+    VigilCore — Windows Server Infrastructure, DNS, DHCP & Active Directory Audit
 .DESCRIPTION
     Collects CPU, Memory, Disk, Critical Services, DNS resolution, DHCP scope status
     (when DHCP Server role is present), and Active Directory account hygiene (when RSAT/AD

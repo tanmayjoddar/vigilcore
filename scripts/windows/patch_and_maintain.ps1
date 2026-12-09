@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    InfraSentinel — Windows Server Patch Audit, Temp Cleanup & Service Verification
+    VigilCore — Windows Server Patch Audit, Temp Cleanup & Service Verification
 .DESCRIPTION
     Audits recent hotfixes, checks core Windows Server services, and optionally cleans
     stale temp/log files older than 14 days (dry-run by default).

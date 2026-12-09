@@ -1,1 +1,1 @@
-"""InfraSentinel — Cross-Platform Server Infrastructure Automation & Monitoring Suite."""
+"""VigilCore — Cross-Platform Server Infrastructure Automation & Monitoring Suite."""

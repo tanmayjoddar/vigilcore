@@ -1,4 +1,4 @@
-"""Unit & integration tests for InfraSentinel."""
+"""Unit & integration tests for VigilCore."""
 
 from datetime import datetime
 from pathlib import Path
@@ -42,8 +42,8 @@ def test_host_metrics_and_prometheus_output() -> None:
     assert metrics.hostname
     assert 0.0 <= metrics.disk_percent <= 100.0
     prom = format_prometheus_metrics(metrics)
-    assert "infrasentinel_disk_used_percent" in prom
-    assert "infrasentinel_alerts_total" in prom
+    assert "VigilCore_disk_used_percent" in prom
+    assert "VigilCore_alerts_total" in prom
 
 
 def test_telemetry_store_deduplication_and_auto_resolve(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-name: InfraSentinel CI
+name: VigilCore CI
 
 on:
   push:

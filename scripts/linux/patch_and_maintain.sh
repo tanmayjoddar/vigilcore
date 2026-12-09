@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# InfraSentinel — Linux OS Patching, Log Rotation & Post-Patch Verification
+# VigilCore — Linux OS Patching, Log Rotation & Post-Patch Verification
 # Usage: ./patch_and_maintain.sh [--apply]   (defaults to --dry-run)
 # =============================================================================
 set -euo pipefail
@@ -10,7 +10,7 @@ if [ "${1:-}" = "--apply" ]; then
   DRY_RUN=false
 fi
 
-LOG_FILE="/tmp/infrasentinel_patch_$(date '+%Y%m%d_%H%M%S').log"
+LOG_FILE="/tmp/VigilCore_patch_$(date '+%Y%m%d_%H%M%S').log"
 log() { printf "[%s] %s\n" "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG_FILE"; }
 
 log "Starting Linux Maintenance (DRY_RUN=$DRY_RUN)"

@@ -1,4 +1,4 @@
-# Sample ISC DHCPD Leases File for InfraSentinel Lab
+# Sample ISC DHCPD Leases File for VigilCore Lab
 lease 192.168.10.101 {
   starts 4 2026/12/08 08:00:00;
   ends 4 2026/12/08 20:00:00;

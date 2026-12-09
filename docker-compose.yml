@@ -1,5 +1,5 @@
 services:
-  infra-sentinel:
+  vigilcore:
     build: .
-    container_name: infra-sentinel-linux
+    container_name: vigilcore-linux
     command: ["python", "-m", "src.cli"]

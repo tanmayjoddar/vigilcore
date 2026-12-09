@@ -194,23 +194,23 @@ def collect_host_metrics(
 def format_prometheus_metrics(metrics: HostMetrics) -> str:
     """Render host metrics in Prometheus text exposition format."""
     lines = [
-        "# HELP infrasentinel_disk_used_percent Disk utilization percentage",
-        "# TYPE infrasentinel_disk_used_percent gauge",
-        f'infrasentinel_disk_used_percent{{host="{metrics.hostname}"}} {metrics.disk_percent}',
-        "# HELP infrasentinel_alerts_total Active infrastructure alerts",
-        "# TYPE infrasentinel_alerts_total gauge",
-        f'infrasentinel_alerts_total{{host="{metrics.hostname}"}} {len(metrics.alerts)}',
+        "# HELP VigilCore_disk_used_percent Disk utilization percentage",
+        "# TYPE VigilCore_disk_used_percent gauge",
+        f'VigilCore_disk_used_percent{{host="{metrics.hostname}"}} {metrics.disk_percent}',
+        "# HELP VigilCore_alerts_total Active infrastructure alerts",
+        "# TYPE VigilCore_alerts_total gauge",
+        f'VigilCore_alerts_total{{host="{metrics.hostname}"}} {len(metrics.alerts)}',
     ]
     if metrics.cpu_percent is not None:
         lines.extend([
-            "# HELP infrasentinel_cpu_used_percent CPU utilization percentage",
-            "# TYPE infrasentinel_cpu_used_percent gauge",
-            f'infrasentinel_cpu_used_percent{{host="{metrics.hostname}"}} {metrics.cpu_percent}',
+            "# HELP VigilCore_cpu_used_percent CPU utilization percentage",
+            "# TYPE VigilCore_cpu_used_percent gauge",
+            f'VigilCore_cpu_used_percent{{host="{metrics.hostname}"}} {metrics.cpu_percent}',
         ])
     if metrics.memory_percent is not None:
         lines.extend([
-            "# HELP infrasentinel_memory_used_percent Memory utilization percentage",
-            "# TYPE infrasentinel_memory_used_percent gauge",
-            f'infrasentinel_memory_used_percent{{host="{metrics.hostname}"}} {metrics.memory_percent}',
+            "# HELP VigilCore_memory_used_percent Memory utilization percentage",
+            "# TYPE VigilCore_memory_used_percent gauge",
+            f'VigilCore_memory_used_percent{{host="{metrics.hostname}"}} {metrics.memory_percent}',
         ])
     return "\n".join(lines) + "\n"

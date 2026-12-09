@@ -1,10 +1,10 @@
 <div align="center">
 
-# InfraSentinel
+# VigilCore
 
 **Cross-Platform Linux & Windows Server Infrastructure Automation, Auditing, Patching & Monitoring Suite**
 
-[![InfraSentinel CI](https://github.com/tanmayjoddar/infra-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmayjoddar/infra-sentinel/actions/workflows/ci.yml)
+[![VigilCore CI](https://github.com/tanmayjoddar/vigilcore/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmayjoddar/vigilcore/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell-Bash%20%7C%20PowerShell-121011?logo=gnu-bash&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Metrics-Prometheus-E6522C?logo=prometheus&logoColor=white)
@@ -18,7 +18,7 @@
 
 ## Key Engineering Highlights & Measured Results
 
-| Capability | Baseline | InfraSentinel | Measured Impact |
+| Capability | Baseline | VigilCore | Measured Impact |
 |---|---|---|---|
 | **20-Check Fleet & DNS/TCP Probe** | `6,147.91 ms` (sequential) | `1,544.41 ms` (`ThreadPoolExecutor`, 8 workers) | **3.98x faster (74.88% latency reduction)** |
 | **Alert Noise & Incident Lifecycle** | New alert row per poll | SQLite deduplication + auto-resolve + MTTR | **0 duplicate `OPEN` incident rows** |
@@ -37,7 +37,7 @@ flowchart LR
         N["Network & Directory (DNS, DHCP Leases, AD)"]
     end
 
-    subgraph Engine["InfraSentinel Core Engine"]
+    subgraph Engine["VigilCore Core Engine"]
         CLI["CLI Orchestrator (src/cli.py)"]
         MON["Host Monitor (src/system_monitor.py)"]
         FLT["Concurrent Fleet Prober (src/fleet_audit.py)"]
@@ -132,7 +132,7 @@ docker compose up --build
 ## Project Structure
 
 ```text
-infra-sentinel/
+vigilcore/
 ├── .github/workflows/ci.yml           # GitHub Actions CI (pytest, CLI smoke, bash -n)
 ├── configs/
 │   ├── thresholds.json                # CPU, Memory, Disk, DNS, DHCP, AD thresholds
